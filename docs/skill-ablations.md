@@ -18,7 +18,7 @@ full bundle is immutable; only its visible view changes.
 
 For separate mechanism ablations, the lower-level controller accepts
 `disabled_trees`, `disabled_nodes`, `graph_enabled` and `expansion_hops` in
-`skill_access`. The files in `examples/evaluation` demonstrate single-tree masks.
+`skill_access` in a controller configuration.
 Graph removal does not prevent composition through directly retrieved skills or
 shared dependencies. Use separate states for each condition and never select
 memory versions using held-out scores.

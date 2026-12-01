@@ -53,5 +53,4 @@ sessions and restarts. Native tool work, memory reads and final submission share
 the normal budget. No Test feedback, training experience writes or memory updates
 are permitted. Actual API pilots count in these totals and gate bulk admission.
 
-Lower-level `rsi-run`, `rsi-learn`, `rsi-agent` and `rsi-batch` preserve earlier
-development APIs with distinct splits/budgets.
+Run these protocols through the four entry points documented in the README.
