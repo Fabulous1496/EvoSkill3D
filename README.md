@@ -25,6 +25,11 @@ Uni3D/DINOv2 weights. Configure the bpy runtime with
 `evoskill3d-download-weights --help` describes the encoder downloads.
 See [evaluation](docs/evaluation.md) and [metrics](docs/metrics.md).
 
+Dataset: [EvoSkill3D-Bench](https://huggingface.co/datasets/Fabulous1496/EvoSkill3D-Bench).
+The default split has 100 training and 900 test tasks, matching RSI. S1–S5
+contribute 20 training tasks each; all 132 HardSet tasks are held out. Archive
+directory names record storage locations; use the metadata indexes for splits.
+
 Native Harness dependencies are installed separately:
 
 * Codex/Claude Code require their actual native executable, rather than an npm
