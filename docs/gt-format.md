@@ -24,7 +24,7 @@ The analytic test fixtures create synthetic references with placeholder features
 
 ## Current dataset revision: v1.1-lite
 
-The current HF revision is `81e010f178ebd4632d84c2232adb01793234f724`. Dataset revision, GT schema and evaluator protocol are separate: v1.1-lite contains rsi-gt-1.1 and this code selects numeric-six-1.1. Older GT protocols require historical code tags. Do not merge scores across these protocols.
+The [dataset release](https://huggingface.co/datasets/Fabulous1496/EvoSkill3D-Bench) uses a family-disjoint 100/900 training/test split. Its GT schema remains `rsi-gt-1.1`; this code selects `numeric-six-1.2`. Dataset revisions, task partitions and evaluator protocols are separate. Do not merge scores across evaluator protocols.
 
 GT 1.1 stores the curvature algorithm and support-sampling settings in `protocol`. Values and valid masks are cached once; one million support points are regenerated temporarily when fitting a prediction. Fitting radii are 0.5%, 1%, 2% of the global GT diagonal and are separate from F1 distance thresholds.
 
