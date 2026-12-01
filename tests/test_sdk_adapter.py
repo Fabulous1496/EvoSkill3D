@@ -1,6 +1,6 @@
 import json
 import pytest
-from three_d_rsi.rsi.sdk_adapter import ResponsesAdapter
+from evoskill3d.rsi.sdk_adapter import ResponsesAdapter
 
 def test_responses_adapter_reuses_saved_call_and_known_usage(tmp_path,monkeypatch):
     monkeypatch.setenv('OPENAI_API_KEY','fixture')
@@ -26,7 +26,7 @@ def test_failed_live_call_is_costed_and_never_automatically_rebilled(tmp_path,mo
 def test_failed_response_with_null_output_preserves_terminal_status():
     from io import StringIO
     from types import SimpleNamespace
-    from three_d_rsi.rsi.responses_stream import consume
+    from evoskill3d.rsi.responses_stream import consume
     class Event:
         type='response.failed'
         def model_dump(self,**kwargs):
@@ -50,7 +50,7 @@ def test_saved_exact_duplicate_json_is_reused_without_another_api_call(tmp_path,
 
 @pytest.mark.parametrize('text',['{"feedback":"a"}{"feedback":"b"}','{}{}{}','{} trailing'])
 def test_conflicting_or_excessive_json_is_not_silently_truncated(text):
-    from three_d_rsi.rsi.adapters import parse_json_response
+    from evoskill3d.rsi.adapters import parse_json_response
     with pytest.raises((ValueError,json.JSONDecodeError)):parse_json_response(text)
 
 

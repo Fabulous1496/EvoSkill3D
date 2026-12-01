@@ -3,10 +3,10 @@ import copy
 import json
 from pathlib import Path
 import pytest
-from three_d_rsi.rsi.access import visible_bundle, check_proposal
-from three_d_rsi.rsi.registry import seed_bundle, retrieve, DOMAINS
-from three_d_rsi.rsi.runtime import Controller, settings
-from three_d_rsi.rsi.store import digest, read
+from evoskill3d.rsi.access import visible_bundle, check_proposal
+from evoskill3d.rsi.registry import seed_bundle, retrieve, DOMAINS
+from evoskill3d.rsi.runtime import Controller, settings
+from evoskill3d.rsi.store import digest, read
 from test_rsi import skill, edge, task, RecordingAdapter, execute, score
 
 

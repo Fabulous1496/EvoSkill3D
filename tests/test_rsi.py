@@ -4,11 +4,11 @@ import json
 from pathlib import Path
 import pytest
 
-from three_d_rsi.rsi.adapters import ReplayAdapter
-from three_d_rsi.rsi.boundaries import feedback, snapshot_public, validate_manifest
-from three_d_rsi.rsi.registry import DOMAINS, Registry, retrieve, seed_bundle, validate
-from three_d_rsi.rsi.runtime import Controller, settings
-from three_d_rsi.rsi.store import Library, digest, read, write_new
+from evoskill3d.rsi.adapters import ReplayAdapter
+from evoskill3d.rsi.boundaries import feedback, snapshot_public, validate_manifest
+from evoskill3d.rsi.registry import DOMAINS, Registry, retrieve, seed_bundle, validate
+from evoskill3d.rsi.runtime import Controller, settings
+from evoskill3d.rsi.store import Library, digest, read, write_new
 
 
 def skill(key='radial', domain='S4', parent=None):

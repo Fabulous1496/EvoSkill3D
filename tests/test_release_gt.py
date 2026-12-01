@@ -5,10 +5,10 @@ from pathlib import Path
 import zipfile
 import numpy as np
 import pytest
-from three_d_rsi.common import PROJECT
-from three_d_rsi.gt.release import ARRAYS, SCHEMA, validate
-from three_d_rsi.gt.reader import load
-from three_d_rsi.numeric_evaluator import default_config, aggregate_six
+from evoskill3d.common import PROJECT
+from evoskill3d.gt.release import ARRAYS, SCHEMA, validate
+from evoskill3d.gt.reader import load
+from evoskill3d.numeric_evaluator import default_config, aggregate_six
 
 
 def minimal():
@@ -20,7 +20,7 @@ def minimal():
              curvature_values=np.full((1,3,2),np.nan),curvature_valid=np.zeros((1,3),bool),
              feature_uni3d=np.ones(4),feature_siglip2=np.ones((1,4)),feature_dinov2=np.ones((1,4)))
     g=dict(schema_version=SCHEMA,unit='m',protocol={'surface_samples':1},entities={'count':0,'relation_status':'unavailable_reference_entities'},features={x:{'camera_ids':['c0']} for x in ['siglip2','dinov2']})
-    from three_d_rsi.geometry.curvature import PROTOCOL
+    from evoskill3d.geometry.curvature import PROTOCOL
     g["protocol"].update(PROTOCOL)
     return g,a
 
@@ -54,7 +54,7 @@ def test_release_budget_and_metric_specific_aggregation():
 
 
 def test_release_cli_records_failed_prediction(tmp_path, monkeypatch):
-    from three_d_rsi import release_cli
+    from evoskill3d import release_cli
     g,a=minimal();monkeypatch.setattr(release_cli,'load',lambda _: (g,a))
     result=release_cli.evaluate_mesh(tmp_path/'private',tmp_path/'absent.npz',None,[], 'cpu',tmp_path/'score.json')
     assert result['status']=='fail'
@@ -64,7 +64,7 @@ def test_release_cli_records_failed_prediction(tmp_path, monkeypatch):
 
 
 def test_curvature_version_requires_matching_protocol():
-    from three_d_rsi.geometry.curvature import PROTOCOL
+    from evoskill3d.geometry.curvature import PROTOCOL
     g,a=minimal();g['protocol'].pop('curvature_algorithm')
     with pytest.raises(ValueError):validate(g,a)
     g['protocol'].update(PROTOCOL);assert validate(g,a)
@@ -79,6 +79,6 @@ def test_aggregate_rejects_cross_protocol_scores():
 
 
 def test_evaluator_rejects_mismatched_gt_protocol():
-    from three_d_rsi.numeric_evaluator import evaluate_arrays
+    from evoskill3d.numeric_evaluator import evaluate_arrays
     with pytest.raises(ValueError,match='protocol does not match'):
         evaluate_arrays({'schema_version':'rsi-gt-1.1'},{},None,None,{'schema_version':'numeric-seven-1.0'})

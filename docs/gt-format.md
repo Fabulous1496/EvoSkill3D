@@ -16,7 +16,7 @@ The NPZ has 24 arrays:
 | Entities | `face_entity`, `entity_centroids_m`, `relation_pairs` |
 | Semantics | `feature_uni3d`, `feature_siglip2`, `feature_dinov2` |
 
-Curvature masks identify numerically usable values; invalid entries may contain NaN. Runtime structural validation is implemented in `three_d_rsi.gt.release.validate`. For K confirmed entities, reference relationship pairs number K(K−1)/2. `not_applicable_single_entity` and `unavailable_reference_entities` are distinct from applicable but unsuccessfully matched predictions.
+Curvature masks identify numerically usable values; invalid entries may contain NaN. Runtime structural validation is implemented in `evoskill3d.gt.release.validate`. For K confirmed entities, reference relationship pairs number K(K−1)/2. `not_applicable_single_entity` and `unavailable_reference_entities` are distinct from applicable but unsuccessfully matched predictions.
 
 Camera poses and intrinsic matrices correspond to each retained RGB image. Semantic references are cached per fixed encoder revision and ordered camera ID. Different model revisions or view ordering must not reuse the same features.
 

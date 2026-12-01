@@ -1,15 +1,15 @@
 import json
 from pathlib import Path
 import pytest
-from three_d_rsi.rsi.agent_contract import normalize,parse_object
-from three_d_rsi.rsi.reliability import validate_response,ResponseFormatError
-from three_d_rsi.rsi.official_agent import OfficialAgentAdapter,AgentAttemptsExhausted
-from three_d_rsi.rsi.store import read,write_new
-from three_d_rsi.rsi.source_epoch import migrate
+from evoskill3d.rsi.agent_contract import normalize,parse_object
+from evoskill3d.rsi.reliability import validate_response,ResponseFormatError
+from evoskill3d.rsi.official_agent import OfficialAgentAdapter,AgentAttemptsExhausted
+from evoskill3d.rsi.store import read,write_new
+from evoskill3d.rsi.source_epoch import migrate
 
 
 def adapter(monkeypatch):
-    monkeypatch.setattr('three_d_rsi.rsi.official_agent.binary_identity',lambda _:dict(version='fixture',sha256='fixture'))
+    monkeypatch.setattr('evoskill3d.rsi.official_agent.binary_identity',lambda _:dict(version='fixture',sha256='fixture'))
     return OfficialAgentAdapter(engine='codex',binary='/usr/bin/false',base_url='https://api.example.invalid/v1',model='fixed',api_key='unused-fixture',rsi=True)
 
 

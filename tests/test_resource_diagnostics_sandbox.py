@@ -2,8 +2,8 @@
 import json
 from pathlib import Path
 import pytest
-from three_d_rsi.agent.sandbox import run
-from three_d_rsi.agent.artifact_validation import validate_prediction
+from evoskill3d.agent.sandbox import run
+from evoskill3d.agent.artifact_validation import validate_prediction
 pytestmark=pytest.mark.sandbox
 
 def actor(tmp_path,code,**kwargs):

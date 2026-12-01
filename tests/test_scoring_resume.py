@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from three_d_rsi.rsi import runtime
+from evoskill3d.rsi import runtime
 
 def test_completed_partial_is_reused_without_scoring(monkeypatch,tmp_path):
     out=tmp_path/'evaluation';out.mkdir();score={'status':'partial','protocol':'numeric-seven-1.3'}

@@ -3,8 +3,8 @@ from pathlib import Path
 import pytest
 from test_campaign import Autonomous, manifest
 from test_rsi import task, execute, score
-from three_d_rsi.rsi.campaign import Campaign
-from three_d_rsi.rsi.store import read
+from evoskill3d.rsi.campaign import Campaign
+from evoskill3d.rsi.store import read
 
 
 def make(tmp_path, test_calls=4):

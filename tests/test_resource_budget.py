@@ -2,9 +2,9 @@
 import json
 from pathlib import Path
 import numpy as np
-from three_d_rsi.rsi import runtime, scoring
-from three_d_rsi.rsi.boundaries import instruction_for
-from three_d_rsi.resource_budget import receipt
+from evoskill3d.rsi import runtime, scoring
+from evoskill3d.rsi.boundaries import instruction_for
+from evoskill3d.resource_budget import receipt
 from test_rsi import RecordingAdapter, task, score
 
 def test_actor_budget_and_instruction_are_frozen_per_episode(tmp_path):

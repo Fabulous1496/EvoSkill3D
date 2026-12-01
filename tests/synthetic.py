@@ -1,6 +1,6 @@
 """Synthetic entity identities for analytic controls, never production annotations."""
 import numpy as np
-from three_d_rsi.geometry.surface_sampling import areas
+from evoskill3d.geometry.surface_sampling import areas
 
 def commit_entities(vertices,faces,owner,metadata,proposal):
     weights=areas(vertices,faces);centers=[];assignment=np.full(len(faces),-1,np.int32)

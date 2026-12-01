@@ -1,6 +1,6 @@
 import numpy as np
 import trimesh
-from three_d_rsi.geometry.curvature import fit_sheet_curvature, smooth_face_labels, summarize
+from evoskill3d.geometry.curvature import fit_sheet_curvature, smooth_face_labels, summarize
 
 PROTOCOL=dict(minimum_neighbors=12,curvature_condition_max=10000.,curvature_residual_relative_max=.05,curvature_max_neighbors=256,curvature_neighbor_normal_cosine=.9)
 
@@ -80,8 +80,8 @@ def test_errors_detect_curvature_change_and_do_not_zero_missing():
     assert score['status']=='no_valid_correspondence' and score['H_error'] is None
 
 def test_local_connectivity_does_not_walk_around_distant_bevel():
-    from three_d_rsi.geometry.curvature import LocalSmoothNeighborhood
-    from three_d_rsi.geometry.surface_sampling import sample
+    from evoskill3d.geometry.curvature import LocalSmoothNeighborhood
+    from evoskill3d.geometry.surface_sampling import sample
     profile=[]
     for cx,cz,start in [(.495,.005,0),(-.495,.005,90),(-.495,-.005,180),(.495,-.005,270)]:
         for angle in np.linspace(start,start+90,9):

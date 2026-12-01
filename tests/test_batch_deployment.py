@@ -14,13 +14,13 @@ def test_portable_batch_workflow(tmp_path):
 def test_batch_cli_help_needs_no_runtime_or_credentials(tmp_path):
     env={**os.environ,'PYTHONPATH':str(ROOT/'src')}
     env.pop('BATCH_RSI_RUNTIME',None)
-    run=subprocess.run([sys.executable,'-m','three_d_rsi.rsi.batch_deployment','--help'],
+    run=subprocess.run([sys.executable,'-m','evoskill3d.rsi.batch_deployment','--help'],
         cwd=tmp_path,env=env,capture_output=True,text=True,timeout=20)
     assert run.returncode==0,run.stderr
     assert 'prepare' in run.stdout and 'run' in run.stdout
 
 def test_batch_partition_is_separate_from_legacy_train100():
-    base=ROOT/'src/three_d_rsi/configs'
+    base=ROOT/'src/evoskill3d/configs'
     original=json.loads((base/'official-agent.train100.json').read_text())
     current=json.loads((base/'batch-rsi.train100-test900.json').read_text())
     assert len(original['partitions']['train'])==100

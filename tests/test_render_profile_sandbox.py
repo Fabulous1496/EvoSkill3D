@@ -3,8 +3,8 @@ import copy,json
 from pathlib import Path
 import numpy as np
 import pytest
-from three_d_rsi.agent.sandbox import run
-from three_d_rsi.evaluation_sandbox import extract_prediction
+from evoskill3d.agent.sandbox import run
+from evoskill3d.evaluation_sandbox import extract_prediction
 pytestmark=pytest.mark.sandbox
 
 def test_key_light_and_lights_render_identically(tmp_path):

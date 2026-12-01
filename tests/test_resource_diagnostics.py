@@ -2,7 +2,7 @@ import json
 import signal
 from pathlib import Path
 import pytest
-from three_d_rsi.agent.resource_diagnostics import Usage, budgets, exceeded, exit_reason, read_receipt, write_receipt
+from evoskill3d.agent.resource_diagnostics import Usage, budgets, exceeded, exit_reason, read_receipt, write_receipt
 
 @pytest.mark.parametrize('value', [0,-1,float('inf'),float('nan'),True,'1'])
 def test_invalid_budgets(value):
@@ -41,7 +41,7 @@ def test_exited_process_cpu_is_retained_and_pid_reuse_separated(tmp_path,monkeyp
 
 
 def test_feedback_reports_cause_without_private_metadata():
-    from three_d_rsi.rsi.boundaries import resource_feedback, execution_feedback
+    from evoskill3d.rsi.boundaries import resource_feedback, execution_feedback
     value=dict(termination_reason='cpu_limit', failure_origin='evaluator_resource_limit',
         stage='render', path='/private/sentinel', error='sentinel',
         resources=dict(cpu_seconds=3.5, peak_rss_bytes=4096, memory_gib=float('nan'),

@@ -22,7 +22,7 @@ evoskill3d --help
 Prepare the unpacked EvoSkill3D dataset, a dedicated bpy 5.0.1 runtime, and local
 Uni3D/DINOv2 weights. Configure the bpy runtime with
 [`examples/runtime.example.json`](examples/runtime.example.json).
-`rsi-download-weights --help` describes the encoder downloads.
+`evoskill3d-download-weights --help` describes the encoder downloads.
 See [evaluation](docs/evaluation.md) and [metrics](docs/metrics.md).
 
 Native Harness dependencies are installed separately:
@@ -109,10 +109,9 @@ installed tools are frozen; changes require a new state. Scoring recovery reuses
 saved code. `SIGTERM`, `SIGINT` and `SIGUSR1` request a checkpoint. No automatic
 Blender-cache deletion is performed.
 
-The package retains the `three_d_rsi` Python import namespace. Use the four
-workflows above to run experiments.
+The Python package is `evoskill3d`. Use the four workflows above to run experiments.
 
 ## License
 
 Framework: [MIT](LICENSE). Vendored Uni3D code retains its
-[upstream license and provenance](src/three_d_rsi/vendor/uni3d/PROVENANCE.md).
+[upstream license and provenance](src/evoskill3d/vendor/uni3d/PROVENANCE.md).

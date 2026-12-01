@@ -3,8 +3,8 @@ import json
 from copy import deepcopy
 import pytest
 from PIL import Image
-from three_d_rsi.common import sha
-from three_d_rsi.numeric_semantics import validate_pairs
+from evoskill3d.common import sha
+from evoskill3d.numeric_semantics import validate_pairs
 
 @pytest.mark.parametrize('mutation',['none','missing','camera','profile','hash','resolution'])
 def test_frozen_pairs(tmp_path,mutation):

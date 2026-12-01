@@ -1,7 +1,7 @@
 """Deterministic synthetic orchestration fixture; no native tools or paid calls."""
 from pathlib import Path
 import os,sys,json
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src/three_d_rsi/rsi/batch_deployment'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src/evoskill3d/rsi/batch_deployment'))
 import boot
 from PIL import Image
 boot.REPORT=Path.cwd()/'reports'
@@ -31,10 +31,10 @@ from pathlib import Path
 import threading
 import time
 from PIL import Image
-from three_d_rsi.rsi.store import read, write_new, atomic, digest
-from three_d_rsi.rsi.registry import seed_bundle
-from three_d_rsi.rsi.reliability import ResponseFormatError
-from three_d_rsi.rsi.official_agent import AgentAttemptsExhausted
+from evoskill3d.rsi.store import read, write_new, atomic, digest
+from evoskill3d.rsi.registry import seed_bundle
+from evoskill3d.rsi.reliability import ResponseFormatError
+from evoskill3d.rsi.official_agent import AgentAttemptsExhausted
 from workflow import Workflow
 from memory import bounded_bundle, context, neighbors
 from native import BatchAdapter, VIEW, validate, accept_receipts
@@ -185,7 +185,7 @@ checked('code dependency topology stays distinct from Tree parent order',ctx['ex
 # Persistent scorer failure must skip locally, not launch another paid Actor or
 # an evidence-free Evolver review; later tasks and frozen Test still finish.
 import functools
-import three_d_rsi.rsi.stage_recovery as recovery
+import evoskill3d.rsi.stage_recovery as recovery
 original_scoring=recovery.scoring
 recovery.scoring=functools.partial(original_scoring,sleep=lambda _:None)
 infrastructure=Fixture();score_calls=[]

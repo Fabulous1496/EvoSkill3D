@@ -4,10 +4,10 @@ import json
 import numpy as np
 import pytest
 import trimesh
-from three_d_rsi.common import PROJECT
-from three_d_rsi.gt.geometry_v2 import build_geometry
+from evoskill3d.common import PROJECT
+from evoskill3d.gt.geometry_v2 import build_geometry
 from synthetic import commit_entities
-from three_d_rsi.numeric_evaluator import evaluate_arrays,aggregate,region_span,chamfer
+from evoskill3d.numeric_evaluator import evaluate_arrays,aggregate,region_span,chamfer
 
 @pytest.fixture(scope='module')
 def fixture():
@@ -64,7 +64,7 @@ def test_chamfer_area_weights_units_and_missing_support():
 
 @pytest.mark.parametrize('scale',[1e-4,.01,1.,10000.])
 def test_exact_surface_small_triangle_scale(scale):
-    from three_d_rsi.numeric_evaluator import ExactSurface
+    from evoskill3d.numeric_evaluator import ExactSurface
     v=np.array([[0.,0.,0.],[1.,0.,0.],[0.,1.,0.]])*scale
     q=ExactSurface(v,np.array([[0,1,2]]))
     points=np.array([[.2,.3,0.],[.2,.3,.1],[1.,1.,0.]])*scale
@@ -74,7 +74,7 @@ def test_exact_surface_small_triangle_scale(scale):
 
 
 def test_one_percent_global_and_regional_thresholds(fixture):
-    from three_d_rsi.numeric_evaluator import default_config
+    from evoskill3d.numeric_evaluator import default_config
     g,a,v,f,_=fixture
     cfg=default_config({'schema_version':'rsi-gt-1.1'})
     assert cfg['surface_relative_tau']==cfg['sharp_relative_tau']==.01
@@ -95,8 +95,8 @@ def test_structure_channel_is_absent(fixture):
 
 @pytest.mark.parametrize('scale',[1.,1.2])
 def test_full_geometry_and_curvature_preserve_legacy_queries(fixture,monkeypatch,scale):
-    import three_d_rsi.numeric_evaluator as evaluator
-    from three_d_rsi.geometry.curvature import PROTOCOL
+    import evoskill3d.numeric_evaluator as evaluator
+    from evoskill3d.geometry.curvature import PROTOCOL
     g,a,v,f,cfg=fixture
     g={**g,'protocol':{**g['protocol'],**PROTOCOL}}
     actual=evaluator.evaluate_arrays(g,a,v*scale,f,cfg,True)

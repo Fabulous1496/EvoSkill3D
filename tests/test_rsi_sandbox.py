@@ -4,9 +4,9 @@ import pytest
 pytestmark = pytest.mark.sandbox
 from pathlib import Path
 
-from three_d_rsi.rsi.analysis_sandbox import analyze
-from three_d_rsi.agent.sandbox import run
-from three_d_rsi.evaluation_sandbox import extract_prediction
+from evoskill3d.rsi.analysis_sandbox import analyze
+from evoskill3d.agent.sandbox import run
+from evoskill3d.evaluation_sandbox import extract_prediction
 
 
 def test_analysis_cannot_access_host_credentials_network_or_modify_inputs(tmp_path, monkeypatch):
@@ -64,8 +64,8 @@ text.use_module = True
     assert json.loads((tmp_path / 'extracted/prediction_metadata.json').read_text())['triangles'] == 12
 
 def test_shared_library_primitives_execute_in_actor_sandbox(tmp_path):
-    from three_d_rsi.rsi.registry import seed_bundle,retrieve
-    from three_d_rsi.rsi.runtime import materialize_context
+    from evoskill3d.rsi.registry import seed_bundle,retrieve
+    from evoskill3d.rsi.runtime import materialize_context
     public=tmp_path/'public';public.mkdir()
     context=retrieve(seed_bundle(),['box dimensions'])
     materialize_context(public,context)
@@ -77,7 +77,7 @@ def test_shared_library_primitives_execute_in_actor_sandbox(tmp_path):
     with np.load(tmp_path/'extracted/prediction_mesh.npz') as z:assert np.allclose(np.ptp(z['vertices'],axis=0),[1,2,3])
 
 def test_two_region_prediction_previews_are_bounded_and_cached(tmp_path):
-    from three_d_rsi.rsi.previews import render_previews
+    from evoskill3d.rsi.previews import render_previews
     from PIL import Image
     import numpy as np
     public=tmp_path/'public';public.mkdir();code=tmp_path/'actor.py'

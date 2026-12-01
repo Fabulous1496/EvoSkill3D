@@ -10,8 +10,8 @@ import pytest
 
 @pytest.mark.sandbox
 def test_official_namespace_has_no_host_gt_credentials_or_external_network(tmp_path):
-    from three_d_rsi.rsi import agent_namespace
-    from three_d_rsi.agent.runtime_config import bootstrap_env
+    from evoskill3d.rsi import agent_namespace
+    from evoskill3d.agent.runtime_config import bootstrap_env
     with tempfile.TemporaryDirectory(prefix='rsi-native-boundary-') as td:
         td=Path(td);inp=td/'input';work=td/'work';root=td/'root'
         for p in (inp,work,root):p.mkdir()

@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from three_d_rsi.numeric_evaluator import ExactSurface, LegacyExactSurface, closest_triangles
+from evoskill3d.numeric_evaluator import ExactSurface, LegacyExactSurface, closest_triangles
 
 
 @pytest.mark.parametrize('scale', [1e-6, .01, 1., 1e4, 1e8])

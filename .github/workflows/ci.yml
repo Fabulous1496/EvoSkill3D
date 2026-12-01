@@ -21,11 +21,12 @@ jobs:
       - name: Installed wheel outside checkout
         working-directory: /tmp
         run: |
-          python -c "from three_d_rsi.numeric_evaluator import default_config; assert default_config({'schema_version':'rsi-gt-1.1'})['schema_version']=='numeric-six-1.2'"
+          python -c "from evoskill3d.numeric_evaluator import default_config; assert default_config({'schema_version':'rsi-gt-1.1'})['schema_version']=='numeric-six-1.2'"
           evoskill3d --help
           evoskill3d direct --help
           evoskill3d harness --help
           evoskill3d train --help
           evoskill3d test --help
-          rsi-evaluate --help
-          rsi-download-weights --help
+          evoskill3d-unpack-data --help
+          evoskill3d-evaluate --help
+          evoskill3d-download-weights --help

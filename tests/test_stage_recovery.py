@@ -1,9 +1,9 @@
 """Failure injection for persistent bounds, scoring-only skips and API budgets."""
 from pathlib import Path
 import pytest
-from three_d_rsi.rsi.stage_recovery import scoring, ScoringSkipped
-from three_d_rsi.rsi.store import atomic, read
-from three_d_rsi.rsi.official_agent import OfficialAgentAdapter, AgentAttemptsExhausted
+from evoskill3d.rsi.stage_recovery import scoring, ScoringSkipped
+from evoskill3d.rsi.store import atomic, read
+from evoskill3d.rsi.official_agent import OfficialAgentAdapter, AgentAttemptsExhausted
 
 
 def test_scoring_exhaustion_survives_restart_without_calls(tmp_path):

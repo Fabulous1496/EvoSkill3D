@@ -1,6 +1,6 @@
 import copy
 import pytest
-from three_d_rsi.render_profiles import lights_for_profile,manifest_lights,ReferenceRenderProfileError
+from evoskill3d.render_profiles import lights_for_profile,manifest_lights,ReferenceRenderProfileError
 
 def profile():
     return dict(engine='CYCLES',samples=16,denoising=False,view_transform='Standard',exposure=0,

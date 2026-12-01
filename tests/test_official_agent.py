@@ -1,10 +1,10 @@
 import json
 from pathlib import Path
 import pytest
-from three_d_rsi.rsi.agent_relay import Relay,audit_response
-from three_d_rsi.rsi.official_agent import OfficialAgentAdapter,AgentAttemptsExhausted,cli_arguments,parse_final
-from three_d_rsi.rsi.store import read,write_new
-from three_d_rsi.rsi.train150 import build,validate
+from evoskill3d.rsi.agent_relay import Relay,audit_response
+from evoskill3d.rsi.official_agent import OfficialAgentAdapter,AgentAttemptsExhausted,cli_arguments,parse_final
+from evoskill3d.rsi.store import read,write_new
+from evoskill3d.rsi.train150 import build,validate
 
 
 def dataset(tmp_path):
@@ -52,7 +52,7 @@ def test_claude_usage_counts_cache_tokens_separately(tmp_path):
 
 
 def adapter(monkeypatch,rsi):
-    monkeypatch.setattr('three_d_rsi.rsi.official_agent.binary_identity',lambda _:dict(version='fixture',sha256='fixture'))
+    monkeypatch.setattr('evoskill3d.rsi.official_agent.binary_identity',lambda _:dict(version='fixture',sha256='fixture'))
     return OfficialAgentAdapter(engine='codex',binary='/usr/bin/false',base_url='https://api.example.invalid/v1',
         model='gpt-6-astra',api_key='fixture-never-sent',rsi=rsi)
 
@@ -129,7 +129,7 @@ def test_codex_requires_terminal_turn_and_regular_final_output(tmp_path):
 
 def test_train100_is_fixed_prefix_and_keeps_excluded_out_of_test(tmp_path):
     from collections import Counter
-    from three_d_rsi.rsi.train100 import build as build100, validate as validate100
+    from evoskill3d.rsi.train100 import build as build100, validate as validate100
     root = dataset(tmp_path)
     subset = build100(root)
     assert subset == build100(root)
@@ -147,7 +147,7 @@ def test_train100_is_fixed_prefix_and_keeps_excluded_out_of_test(tmp_path):
 
 @pytest.mark.parametrize('mutation', ['swap', 'replacement', 'skill_number', 'attempts', 'hard', 'index'])
 def test_train100_rejects_protocol_drift(tmp_path, mutation):
-    from three_d_rsi.rsi.train100 import build as build100, validate as validate100
+    from evoskill3d.rsi.train100 import build as build100, validate as validate100
     root = dataset(tmp_path); spec = build100(root)
     train = spec['partitions']['train']
     if mutation == 'swap': train[0], train[5] = train[5], train[0]

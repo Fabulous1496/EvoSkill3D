@@ -1,6 +1,6 @@
 import numpy as np
-from three_d_rsi.geometry.local_support import LocalSupport
-from three_d_rsi.geometry.curvature import fit_sheet_curvature
+from evoskill3d.geometry.local_support import LocalSupport
+from evoskill3d.geometry.curvature import fit_sheet_curvature
 
 def test_bounded_support_on_large_triangle_and_determinism():
     v=np.array([[-100.,-100,0],[100,-100,0],[0,100,0]])

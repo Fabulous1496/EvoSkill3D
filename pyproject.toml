@@ -20,15 +20,15 @@ data = ["huggingface_hub==0.36.2"]
 test = ["pytest>=8,<9"]
 
 [project.scripts]
-evoskill3d = "three_d_rsi.experiments.cli:main"
-rsi-unpack-data = "three_d_rsi.unpack_data:main"
-rsi-evaluate = "three_d_rsi.release_cli:main"
-rsi-download-weights = "three_d_rsi.download_weights:main"
+evoskill3d = "evoskill3d.experiments.cli:main"
+evoskill3d-unpack-data = "evoskill3d.unpack_data:main"
+evoskill3d-evaluate = "evoskill3d.release_cli:main"
+evoskill3d-download-weights = "evoskill3d.download_weights:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 [tool.setuptools.package-data]
-three_d_rsi = ["configs/*.json", "vendor/uni3d/LICENSE", "vendor/uni3d/PROVENANCE.md"]
+evoskill3d = ["configs/*.json", "vendor/uni3d/LICENSE", "vendor/uni3d/PROVENANCE.md"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "tests"]

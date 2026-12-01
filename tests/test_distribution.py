@@ -4,10 +4,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 from PIL import Image
-from three_d_rsi.common import PROJECT
-from three_d_rsi.data import load_tasks, model_input
-from three_d_rsi.export_cli import export
-from three_d_rsi.release_cli import evaluate_mesh
+from evoskill3d.common import PROJECT
+from evoskill3d.data import load_tasks, model_input
+from evoskill3d.export_cli import export
+from evoskill3d.release_cli import evaluate_mesh
 
 
 def test_model_input_whitelist(tmp_path):
@@ -33,7 +33,7 @@ def test_export_passes_center_and_public_cameras_not_private_mesh(tmp_path,monke
     np.savez(gt/'gt.npz',vertices_m=np.array([[0.,1.,2.],[2.,3.,4.]]))
     submission=tmp_path/'submission.blend';submission.write_bytes(b'trusted fixture')
     calls=[]
-    monkeypatch.setattr('three_d_rsi.export_cli.subprocess.run',lambda command,**kw:calls.append((command,kw)))
+    monkeypatch.setattr('evoskill3d.export_cli.subprocess.run',lambda command,**kw:calls.append((command,kw)))
     export(gt,submission,tmp_path/'export','blender-test')
     command,kw=calls[0]
     assert command[0]=='blender-test' and kw=={'check':True}
@@ -47,7 +47,7 @@ def test_export_passes_center_and_public_cameras_not_private_mesh(tmp_path,monke
 def test_frozen_configs_match_checkout():
     root=Path(__file__).resolve().parents[1]
     for p in (root/'configs').glob('*.json'):
-        assert p.read_bytes()==(root/'src/three_d_rsi/configs'/p.name).read_bytes()
+        assert p.read_bytes()==(root/'src/evoskill3d/configs'/p.name).read_bytes()
 
 
 def test_no_unavailable_internal_imports():
@@ -55,16 +55,16 @@ def test_no_unavailable_internal_imports():
     for p in root.rglob('*.py'):
         tree=ast.parse(p.read_text())
         for node in ast.walk(tree):
-            if isinstance(node,ast.ImportFrom) and node.module and node.module.startswith('three_d_rsi.'):
+            if isinstance(node,ast.ImportFrom) and node.module and node.module.startswith('evoskill3d.'):
                 module=root.joinpath(*node.module.split('.'))
                 assert module.with_suffix('.py').exists() or (module/'__init__.py').exists(),(p,node.module)
 
 
 def test_weight_downloader_help_does_not_import_download_backend(monkeypatch,capsys):
     import sys
-    from three_d_rsi.download_weights import main
+    from evoskill3d.download_weights import main
     monkeypatch.setitem(sys.modules,'huggingface_hub',None)
-    monkeypatch.setattr(sys,'argv',['rsi-download-weights','--help'])
+    monkeypatch.setattr(sys,'argv',['evoskill3d-download-weights','--help'])
     with pytest.raises(SystemExit) as exc:main()
     assert exc.value.code==0
     assert 'Download the pinned semantic models' in capsys.readouterr().out

@@ -1,11 +1,11 @@
 import json
 from pathlib import Path
 import pytest
-from three_d_rsi.rsi.reliability import validated_call, ResponseRetriesExhausted, ResponseFormatError, validate_response
-from three_d_rsi.rsi.store import read, write_new
-from three_d_rsi.rsi.sdk_adapter import ResponsesAdapter
-from three_d_rsi.rsi.campaign import BudgetAdapter
-from three_d_rsi.rsi.runtime import Controller
+from evoskill3d.rsi.reliability import validated_call, ResponseRetriesExhausted, ResponseFormatError, validate_response
+from evoskill3d.rsi.store import read, write_new
+from evoskill3d.rsi.sdk_adapter import ResponsesAdapter
+from evoskill3d.rsi.campaign import BudgetAdapter
+from evoskill3d.rsi.runtime import Controller
 from test_rsi import RecordingAdapter, execute, score, task
 
 PAYLOAD=dict(round=1,skill_context=dict(skills={},tools={}))
@@ -74,7 +74,7 @@ def test_actor_exhaustion_fails_one_dev_episode_and_continues(tmp_path):
     c.run(m,'dev');assert len(calls)==1 and len(list(c.run_root.rglob('rejection.json')))==old==3
 
 def test_known_temporary_transport_retries_and_preserves_costs(tmp_path,monkeypatch):
-    monkeypatch.setenv('OPENAI_API_KEY','fixture');monkeypatch.setattr('three_d_rsi.rsi.reliability.time.sleep',lambda _:None)
+    monkeypatch.setenv('OPENAI_API_KEY','fixture');monkeypatch.setattr('evoskill3d.rsi.reliability.time.sleep',lambda _:None)
     a=ResponsesAdapter('https://example.invalid/v1','gpt-6-astra');calls=[]
     class Busy(Exception):status_code=429
     def request(*args,**kwargs):
@@ -112,7 +112,7 @@ def test_provider_safety_rejection_is_not_auto_retried(tmp_path,monkeypatch):
     assert not (tmp_path/'a/retries').exists()
 
 def test_transport_eight_attempts_durable_and_cooldown_accounted(tmp_path,monkeypatch):
-    from three_d_rsi.rsi import reliability as r
+    from evoskill3d.rsi import reliability as r
     clock=[1000.];waits=[];calls=[]
     monkeypatch.setattr(r.time,'time',lambda:clock[0])
     def sleep(seconds):waits.append(seconds);clock[0]+=seconds
@@ -129,7 +129,7 @@ def test_transport_eight_attempts_durable_and_cooldown_accounted(tmp_path,monkey
     assert len(list((tmp_path/'plan').rglob('rejection.json')))==8
 
 def test_cooldown_survives_interruption_without_resetting_deadline(tmp_path,monkeypatch):
-    from three_d_rsi.rsi import reliability as r
+    from evoskill3d.rsi import reliability as r
     clock=[100.];calls=[]
     monkeypatch.setattr(r.time,'time',lambda:clock[0])
     def call(role,payload,directory,public=None):
@@ -147,8 +147,8 @@ def test_cooldown_survives_interruption_without_resetting_deadline(tmp_path,monk
     assert (tmp_path/'plan/rejection.json').read_bytes()==evidence
 
 def test_legacy_three_transport_rejections_continue_at_four_without_rebilling(tmp_path,monkeypatch):
-    from three_d_rsi.rsi import reliability as r
-    from three_d_rsi.rsi.store import digest
+    from evoskill3d.rsi import reliability as r
+    from evoskill3d.rsi.store import digest
     root=tmp_path/'plan';before={}
     for i in range(3):
         d=root if i==0 else root/'retries'/f'{i:02d}'
@@ -161,7 +161,7 @@ def test_legacy_three_transport_rejections_continue_at_four_without_rebilling(tm
     assert all(p.read_bytes()==v for p,v in before.items())
 
 def test_transport_failures_do_not_consume_format_correction_allowance(tmp_path,monkeypatch):
-    from three_d_rsi.rsi import reliability as r
+    from evoskill3d.rsi import reliability as r
     monkeypatch.setattr(r.time,'sleep',lambda _:None)
     calls=[]
     def call(role,payload,directory,public=None):

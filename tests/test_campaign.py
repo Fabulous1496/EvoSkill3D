@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 import pytest
 from test_rsi import RecordingAdapter, task, execute, score, skill
-from three_d_rsi.rsi.campaign import Campaign, comparison, official_manifest
-from three_d_rsi.rsi.runtime import Controller, settings
-from three_d_rsi.rsi.store import digest, read, write_new
-from three_d_rsi.rsi.registry import Registry
+from evoskill3d.rsi.campaign import Campaign, comparison, official_manifest
+from evoskill3d.rsi.runtime import Controller, settings
+from evoskill3d.rsi.store import digest, read, write_new
+from evoskill3d.rsi.registry import Registry
 
 
 class Autonomous(RecordingAdapter):
@@ -80,7 +80,7 @@ def test_publication_without_real_gate_fields_rejected(tmp_path):
 
 
 def test_new_campaign_cannot_import_unowned_skill_state(tmp_path):
-    from three_d_rsi.rsi.store import atomic
+    from evoskill3d.rsi.store import atomic
     root=tmp_path/'campaign'
     registry=Registry(root/'train/registry');parent=registry.initialize()
     bundle=copy.deepcopy(registry.get());bundle['parent']=parent
@@ -111,7 +111,7 @@ def test_offline_delay_does_not_consume_active_budget(tmp_path,monkeypatch):
     a=Autonomous(stop=True);c=Controller(tmp_path/'state',a,dict(autonomous_evolver=True,max_run_seconds=60),executor=execute,scorer=score)
     m=manifest(task(tmp_path));result=c.run(m,'one')
     import time
-    now=time.time();monkeypatch.setattr('three_d_rsi.rsi.runtime.time.time',lambda:now+10000)
+    now=time.time();monkeypatch.setattr('evoskill3d.rsi.runtime.time.time',lambda:now+10000)
     assert c.run(m,'one')==result
 
 
@@ -141,7 +141,7 @@ def test_interrupted_execution_reuses_saved_actor(tmp_path):
 
 
 def test_detail_fallback_only_when_gt_has_no_curvature():
-    from three_d_rsi.geometry.detail_score import combine
+    from evoskill3d.geometry.detail_score import combine
     edge=dict(status='computed',thresholds=[dict(fscore=.7)])
     curve=dict(status='not_applicable',score=None,global_=[dict(gt_valid_anchors=0)])
     assert combine(edge,curve)['score']==.7
@@ -176,7 +176,7 @@ def test_official_test_cannot_be_relabeled_train(tmp_path,monkeypatch):
         p=dataset/'metadata/all'/(split+'.jsonl');p.write_text(split)
         hashes[split]=hashlib.sha256(p.read_bytes()).hexdigest()
     t=task(tmp_path,'heldout',split='test')
-    monkeypatch.setattr('three_d_rsi.rsi.cli.dataset_manifest',lambda *a,**kw:manifest(t))
+    monkeypatch.setattr('evoskill3d.rsi.cli.dataset_manifest',lambda *a,**kw:manifest(t))
     partition=dict(source_index_sha256=hashes,partitions=dict(train=[dict(id='heldout',family='family')],dev=[]))
     with pytest.raises(ValueError,match='official training partition'):official_manifest(dataset,partition)
 
@@ -192,7 +192,7 @@ def test_budget_cannot_reset_by_new_training_run(tmp_path):
 
 @pytest.mark.sandbox
 def test_analysis_total_quota_and_parent_host_root_is_hidden(tmp_path):
-    from three_d_rsi.rsi.analysis_sandbox import analyze
+    from evoskill3d.rsi.analysis_sandbox import analyze
     result=analyze("""import pathlib,json
 try:
     pathlib.Path('/proc/1/root/etc/passwd').read_text()

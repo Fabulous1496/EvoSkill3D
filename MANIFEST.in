@@ -6,6 +6,6 @@ recursive-include examples *.md *.slurm
 recursive-include scripts *.py
 recursive-include configs *.json
 recursive-include configs *.txt
-recursive-include src/three_d_rsi/configs *.json
-include src/three_d_rsi/vendor/uni3d/LICENSE
-include src/three_d_rsi/vendor/uni3d/PROVENANCE.md
+recursive-include src/evoskill3d/configs *.json
+include src/evoskill3d/vendor/uni3d/LICENSE
+include src/evoskill3d/vendor/uni3d/PROVENANCE.md

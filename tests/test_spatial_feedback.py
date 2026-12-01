@@ -1,9 +1,9 @@
 import copy
 import numpy as np
 import pytest
-from three_d_rsi.numeric_evaluator import region_bounds,region_span,region_location
-from three_d_rsi.metrics import clean_location,public_report,FEEDBACK_SCHEMA
-from three_d_rsi.rsi.boundaries import feedback
+from evoskill3d.numeric_evaluator import region_bounds,region_span,region_location
+from evoskill3d.metrics import clean_location,public_report,FEEDBACK_SCHEMA
+from evoskill3d.rsi.boundaries import feedback
 
 def test_region_location_uses_clipped_triangle_not_parent_triangle():
     arrays=dict(vertices_m=np.array([[0.,0.,0.],[2.,0.,0.],[0.,2.,2.]]),triangles=np.array([[0,1,2]]),
@@ -34,8 +34,8 @@ def test_feedback_allows_only_normalized_location_and_preserves_scores():
 
 def test_resume_rejects_old_feedback_contract(tmp_path):
     from test_rsi import task,RecordingAdapter,execute,score
-    from three_d_rsi.rsi.runtime import Controller
-    from three_d_rsi.rsi.store import read,atomic
+    from evoskill3d.rsi.runtime import Controller
+    from evoskill3d.rsi.store import read,atomic
     c=Controller(tmp_path/'state',RecordingAdapter(),executor=execute,scorer=score)
     manifest=dict(schema_version='rsi-tasks-0.1',tasks=[task(tmp_path)])
     c.run(manifest,'train')

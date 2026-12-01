@@ -1,7 +1,7 @@
 import pytest
-from three_d_rsi.metrics import NAMES,public_report,aggregate,FEEDBACK_SCHEMA
-from three_d_rsi.rsi.boundaries import feedback,INSTRUCTION
-from three_d_rsi.rsi.runtime import DEFAULTS
+from evoskill3d.metrics import NAMES,public_report,aggregate,FEEDBACK_SCHEMA
+from evoskill3d.rsi.boundaries import feedback,INSTRUCTION
+from evoskill3d.rsi.runtime import DEFAULTS
 
 def test_six_scalars_and_low_coverage_not_failure():
     raw=dict(status='partial',protocol='v',geometry=dict(surface={'global_':{'f1':.4,'normalized_chamfer':.02}},
@@ -26,13 +26,13 @@ def test_fail_and_na_do_not_disappear_from_denominator():
 
 
 def test_default_six_protocol_disables_structural_matching():
-    from three_d_rsi.numeric_evaluator import default_config
+    from evoskill3d.numeric_evaluator import default_config
     cfg=default_config({'schema_version':'rsi-gt-1.1'})
     assert cfg['schema_version']=='numeric-six-1.2'
     assert 'score_relative_structure' not in cfg
 
 def test_local_f1_uses_gt_area_and_keeps_missing_prediction_region():
-    from three_d_rsi.metrics import local_surface_f1
+    from evoskill3d.metrics import local_surface_f1
     raw={'geometry':{'surface':{'regions':[{'gt_area_fraction':.25,'f1':.8},{'gt_area_fraction':.75,'f1':0.}]}}}
     assert local_surface_f1(raw)==pytest.approx(.2)
     report=public_report({'status':'computed',**raw,'applicability':{'surface':True}})

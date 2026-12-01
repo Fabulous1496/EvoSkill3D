@@ -11,7 +11,7 @@ The [frozen RSI evaluation](rsi.md) uses these masks:
 | Transfer_i | All except S_i | S_i |
 | Composition | All | HardSet |
 
-`three_d_rsi.rsi.access.visible_bundle` prunes nodes whose dependencies are not
+`evoskill3d.rsi.access.visible_bundle` prunes nodes whose dependencies are not
 available. This can exclude a shared tool that depends on a disabled tree. Graph
 associations are filtered independently from executable dependencies. The saved
 full bundle is immutable; only its visible view changes.

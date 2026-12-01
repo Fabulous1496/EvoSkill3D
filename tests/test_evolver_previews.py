@@ -1,9 +1,9 @@
 import copy
 from pathlib import Path
 import pytest
-from three_d_rsi.rsi.previews import validate_request
-from three_d_rsi.rsi.runtime import Controller
-from three_d_rsi.rsi.store import read,atomic
+from evoskill3d.rsi.previews import validate_request
+from evoskill3d.rsi.runtime import Controller
+from evoskill3d.rsi.store import read,atomic
 from test_rsi import task,RecordingAdapter,execute
 
 LOCATION=dict(frame='gt_bbox_center_over_diagonal',center=[0,0,0],bbox_min=[-.1,-.1,-.1],bbox_max=[.1,.1,.1])
@@ -31,10 +31,10 @@ def test_controller_allows_only_one_inspection_request_per_round(tmp_path,monkey
     def render(*args):
         called.append(args[2]);public=tmp_path/'images';public.mkdir(exist_ok=True)
         return dict(status='computed',region_ids=args[2],seconds=.1,public=str(public))
-    monkeypatch.setattr('three_d_rsi.rsi.runtime.render_previews',render)
+    monkeypatch.setattr('evoskill3d.rsi.runtime.render_previews',render)
     adapter=Adapter();controller=Controller(tmp_path/'state',adapter,dict(training_rounds_per_asset=1),executor=execute,scorer=scores)
     if repeat:
-        from three_d_rsi.rsi.reliability import ResponseRetriesExhausted
+        from evoskill3d.rsi.reliability import ResponseRetriesExhausted
         with pytest.raises(ResponseRetriesExhausted,match='evolver response format rejected'):controller.run(manifest,'check')
     else:
         result=controller.run(manifest,'check');count=len(adapter.calls)
@@ -42,7 +42,7 @@ def test_controller_allows_only_one_inspection_request_per_round(tmp_path,monkey
     assert len(called)==1 and len(called[0])==2 and all(v['region_id']==0 for v in called[0])
 
 def test_evolver_receives_one_prior_attempt_and_test_never_previews(tmp_path,monkeypatch):
-    monkeypatch.setattr('three_d_rsi.rsi.runtime.render_previews',lambda *a:pytest.fail('Unexpected inspection'))
+    monkeypatch.setattr('evoskill3d.rsi.runtime.render_previews',lambda *a:pytest.fail('Unexpected inspection'))
     adapter=RecordingAdapter();c=Controller(tmp_path/'state',adapter,executor=execute,scorer=scores)
     c.run(dict(schema_version='rsi-tasks-0.1',tasks=[task(tmp_path)]),'train')
     payloads=[p for role,p in adapter.calls if role=='evolver']

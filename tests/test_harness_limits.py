@@ -1,13 +1,13 @@
 import copy
 import pytest
-from three_d_rsi.rsi.harness import limits,fit_management,inspect_bundle
-from three_d_rsi.rsi.registry import seed_bundle
-from three_d_rsi.rsi.runtime import settings
-from three_d_rsi.rsi.store import encoded,read,write_new
-from three_d_rsi.rsi.access import visible_bundle
+from evoskill3d.rsi.harness import limits,fit_management,inspect_bundle
+from evoskill3d.rsi.registry import seed_bundle
+from evoskill3d.rsi.runtime import settings
+from evoskill3d.rsi.store import encoded,read,write_new
+from evoskill3d.rsi.access import visible_bundle
 from test_campaign import Autonomous,manifest
 from test_rsi import task,execute,score
-from three_d_rsi.rsi.campaign import Campaign,PauseRequested
+from evoskill3d.rsi.campaign import Campaign,PauseRequested
 
 def payload(bundle=None):
     return dict(bundle=bundle or seed_bundle(),experiences={str(i):dict(code_excerpt='中'*4000,lesson='x'*4000,feedback='y'*2000,metrics={'surface_f1':.5},status='computed') for i in range(3)},tool_result=None,harness_limits=limits(settings({}),'manage'),budget={},available_rollback_versions=[])
@@ -48,7 +48,7 @@ def test_existing_management_payload_reused_before_new_context_size_check(tmp_pa
     a=Autonomous(stop=True)
     c=Campaign(tmp_path/'campaign',a,dict(train=manifest(task(tmp_path,'train')),test=manifest(task(tmp_path,'test',split='test',family='test'))),{},dict(max_role_calls=100),controller_kwargs=dict(executor=execute,scorer=score))
     folder=c.root/'steps/0000';request=folder/'training-decisions/decision-0000'
-    from three_d_rsi.rsi.store import digest
+    from evoskill3d.rsi.store import digest
     bundle=c.registry.get();parent=digest(bundle)
     saved=payload(bundle);saved['experiences']={};saved['learning_protocol']='train_then_test'
     write_new(request/'payload.json',saved)

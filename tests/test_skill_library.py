@@ -1,6 +1,6 @@
 import copy
-from three_d_rsi.rsi.store import SkillLibrary,digest
-from three_d_rsi.rsi.registry import Registry,seed_bundle,retrieve,DOMAINS,validate
+from evoskill3d.rsi.store import SkillLibrary,digest
+from evoskill3d.rsi.registry import Registry,seed_bundle,retrieve,DOMAINS,validate
 from test_rsi import skill
 
 def test_shared_library_five_trees_and_graph_share_one_foundation_node(tmp_path):

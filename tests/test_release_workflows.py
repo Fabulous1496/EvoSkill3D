@@ -9,10 +9,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 from PIL import Image
-from three_d_rsi.experiments.direct import DirectAdapter
-from three_d_rsi.experiments.reporting import local_detail, means
-from three_d_rsi.experiments.settings import DEPLOYMENT, load
-from three_d_rsi.rsi.store import atomic, read
+from evoskill3d.experiments.direct import DirectAdapter
+from evoskill3d.experiments.reporting import local_detail, means
+from evoskill3d.experiments.settings import DEPLOYMENT, load
+from evoskill3d.rsi.store import atomic, read
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -84,7 +84,7 @@ def test_local_detail_retains_zero_and_renormalizes_missing():
 
 def test_score_recovery_does_not_regenerate_or_execute_again(tmp_path,monkeypatch):
     sys.path.insert(0,str(DEPLOYMENT))
-    from three_d_rsi.experiments import baseline
+    from evoskill3d.experiments import baseline
     task=dict(task_id='fixture',public=str(public(tmp_path/'public')),gt=str(tmp_path/'private'),split='test')
     Path(task['gt']).mkdir();(Path(task['gt'])/'gt.json').write_text('{}');(Path(task['gt'])/'gt.npz').write_bytes(b'offline')
     state=tmp_path/'state';state.mkdir();atomic(state/'manifest.json',dict(tasks=[task]))
@@ -114,7 +114,7 @@ def test_release_cli_help_without_runtime_keys_or_gpu(tmp_path):
     env={k:v for k,v in os.environ.items() if k not in {'BATCH_RSI_RUNTIME','RSI_RUNTIME_CONFIG'} and 'API_KEY' not in k}
     env['PYTHONPATH']=str(ROOT/'src')
     for workflow in ('direct','harness','train','test'):
-        result=subprocess.run([sys.executable,'-m','three_d_rsi.experiments.cli',workflow,'--help'],
+        result=subprocess.run([sys.executable,'-m','evoskill3d.experiments.cli',workflow,'--help'],
             cwd=tmp_path,env=env,text=True,capture_output=True,timeout=20)
         assert result.returncode==0,result.stderr
         assert '--config' in result.stdout
@@ -124,10 +124,10 @@ def test_frozen_protocol_masks_and_codex_integrated_attempt_compile(tmp_path):
     code='''
 import sys,json
 from pathlib import Path
-from three_d_rsi.experiments.settings import DEPLOYMENT
+from evoskill3d.experiments.settings import DEPLOYMENT
 sys.path.insert(0,str(DEPLOYMENT))
 from frozen_protocol import stages
-from three_d_rsi.experiments.codex.workflow import make_test_attempt
+from evoskill3d.experiments.codex.workflow import make_test_attempt
 partition=json.loads((DEPLOYMENT.parents[1]/'configs/batch-rsi.train100-test900.json').read_text())
 manifest={s:dict(tasks=[dict(task_id=r['id'],split=s) for r in partition['partitions'][s]]) for s in ('train','test')}
 plan=stages(manifest,partition)

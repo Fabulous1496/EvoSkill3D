@@ -2,11 +2,11 @@
 import io,json
 from pathlib import Path
 import pytest
-from three_d_rsi.rsi import transport
-from three_d_rsi.rsi.adapters import ChatAdapter
-from three_d_rsi.rsi.cli import dataset_manifest
-from three_d_rsi.agent.runtime_config import runtime_config,bootstrap_env
-from three_d_rsi.rsi.store import read
+from evoskill3d.rsi import transport
+from evoskill3d.rsi.adapters import ChatAdapter
+from evoskill3d.rsi.cli import dataset_manifest
+from evoskill3d.agent.runtime_config import runtime_config,bootstrap_env
+from evoskill3d.rsi.store import read
 
 
 class Response(io.BytesIO):

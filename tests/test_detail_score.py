@@ -1,6 +1,6 @@
 import numpy as np
-from three_d_rsi.geometry.curvature import summarize
-from three_d_rsi.geometry.detail_score import combine,scale_mean
+from evoskill3d.geometry.curvature import summarize
+from evoskill3d.geometry.detail_score import combine,scale_mean
 
 def test_pointwise_nonlinear_similarity_and_fixed_missing_denominator():
     ref=dict(radii=[1.],valid=np.ones((2,1),bool),values=np.zeros((2,1,2)))
@@ -26,9 +26,9 @@ def test_combination_keeps_NA_zero_and_partial():
 
 def test_exact_length_binned_neighborhood_matches_legacy():
     import trimesh
-    from three_d_rsi.geometry.curvature import LocalSmoothNeighborhood,LegacyLocalSmoothNeighborhood
-    from three_d_rsi.geometry.detail_metrics import EdgeIndex
-    from three_d_rsi.geometry.surface_sampling import sample
+    from evoskill3d.geometry.curvature import LocalSmoothNeighborhood,LegacyLocalSmoothNeighborhood
+    from evoskill3d.geometry.detail_metrics import EdgeIndex
+    from evoskill3d.geometry.surface_sampling import sample
     m=trimesh.util.concatenate([trimesh.creation.icosphere(subdivisions=2),trimesh.creation.box(extents=[100,.1,.1])])
     v,f=np.asarray(m.vertices),np.asarray(m.faces);D=np.linalg.norm(np.ptp(v,axis=0))
     old=LegacyLocalSmoothNeighborhood(v,f,D,.01);old.index=EdgeIndex(old.segments,.01,max_points=1)
