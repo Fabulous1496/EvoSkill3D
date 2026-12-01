@@ -1,0 +1,8 @@
+{
+  "dinov2": {
+    "model_id": "facebook/dinov2-large",
+    "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+    "features": "pooler_output",
+    "license": "apache-2.0"
+  }
+}

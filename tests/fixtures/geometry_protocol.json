@@ -1,0 +1,42 @@
+{
+  "seed": 20261029,
+  "surface_samples": 100000,
+  "curvature_anchors": 4096,
+  "curvature_relative_radii": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "detail_algorithm": "area_sample_normal_variation_quadric_v1",
+  "normal_neighbors": 32,
+  "minimum_neighbors": 12,
+  "curvature_condition_max": 10000.0,
+  "curvature_residual_relative_max": 0.05,
+  "sharp_angle_degrees": 30.0,
+  "analysis_weld_relative": 1e-08,
+  "beta": 0.0001,
+  "Q_max": 0.25,
+  "B_max": 0.2,
+  "split_quantiles": [
+    0.35,
+    0.5,
+    0.65
+  ],
+  "minimum_region_samples": 128,
+  "minimum_region_area_fraction": 1e-05,
+  "minimum_child_burden_fraction": 0.1,
+  "K_cap": 256,
+  "area_coverage_min": 0.9,
+  "detail_coverage_min": 0.9,
+  "multi_coverage_min": 0.8,
+  "entity_coverage_min": 0.8,
+  "region_detail_coverage_min": 0.8,
+  "detail_min_pixels": 4,
+  "multi_angle_degrees": 15,
+  "normal_cosine_min": 0.2,
+  "overlap_fraction_min": 0.1,
+  "max_candidates": 256,
+  "scene_max_views": 24,
+  "coarse_samples": 8192,
+  "reprojection_max_error_pixels": 0.5
+}

@@ -1,0 +1,16 @@
+{
+  "dataset": "/path/to/unpacked-v1.1-lite",
+  "state": "/path/to/experiments/deepseek-batch-rsi-v2/repeat-01",
+  "log": "/path/to/experiments/deepseek-batch-rsi-v2/LOG.txt",
+  "node": "/path/to/dsh-install/node_modules/node/bin/node",
+  "harness_package": "/path/to/dsh-install",
+  "python_tools": "/path/to/agent-python-tools",
+  "tools_guide": "/path/to/AGENT_TOOLS.md",
+  "rg": "/path/to/rg",
+  "blender_reference": "/path/to/blender-python-5.0-html",
+  "runtime_config": "/path/to/runtime.local.json",
+  "hf_home": "/path/to/huggingface-cache",
+  "model": "deepseek-v4.1-flash-1017",
+  "base_url_env": "DEEPSEEK_BASE_URL",
+  "api_key_env": "DEEPSEEK_API_KEY"
+}

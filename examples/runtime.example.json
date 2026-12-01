@@ -1,0 +1,7 @@
+{
+  "python_executable": "/opt/rsi/python/bin/python3.11",
+  "python_home": "/opt/rsi/python",
+  "python_version": "3.11",
+  "packages": "/opt/rsi/bpy-packages",
+  "library_dir": "/opt/rsi/runtime-lib"
+}

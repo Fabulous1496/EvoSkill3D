@@ -1,0 +1,31 @@
+name: Offline tests and package
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install -e '.[api,test]' build
+      - run: python -m pytest -q
+      - run: python -m build
+      - run: python -m pip install --force-reinstall --no-deps dist/*.whl
+      - name: Installed wheel outside checkout
+        working-directory: /tmp
+        run: |
+          python -c "from three_d_rsi.numeric_evaluator import default_config; assert default_config({'schema_version':'rsi-gt-1.1'})['schema_version']=='numeric-six-1.2'"
+          evoskill3d --help
+          evoskill3d direct --help
+          evoskill3d harness --help
+          evoskill3d train --help
+          evoskill3d test --help
+          rsi-evaluate --help
+          rsi-download-weights --help

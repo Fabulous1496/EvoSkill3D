@@ -1,0 +1,24 @@
+{
+  "schema_version": "numeric-six-1.2",
+  "surface_samples": 100000,
+  "seed": 20261029,
+  "surface_relative_tau": 0.01,
+  "surface_relative_taus": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "region_relative_tau": 0.01,
+  "sharp_relative_tau": 0.01,
+  "edge_samples": 32768,
+  "query_chunk": 128,
+  "curvature_normal_cosine": 0.9,
+  "calibration_status": "user_frozen_default_sampling_bias_documented",
+  "sharp_region_relative_tau": 0.01,
+  "curvature_similarity": "reciprocal-error-v1",
+  "detail_combination": "geometric-mean-gt-edge-fallback-v2",
+  "curvature_local_refill": "clipped-sheet-v1",
+  "curvature_refill_samples": 256,
+  "curvature_refill_max_faces": 4096,
+  "local_surface_feedback": "gt-area-weighted-regional-f1-v1"
+}

@@ -1,0 +1,9 @@
+{
+  "engine": "codex",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "max_output_tokens": 128000,
+  "session_wall_seconds": 1800,
+  "max_requests_per_session": 64,
+  "training_rounds_per_asset": 3
+}

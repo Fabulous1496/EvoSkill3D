@@ -1,0 +1,9 @@
+{
+  "model_id": "BAAI/Uni3D",
+  "revision": "3d8233b76aa350d72f6213ecd2123c2026b42355",
+  "filename": "modelzoo/uni3d-g/model.pt",
+  "source_commit": "64e03c3c42c196e8cb5ed03857810af9fc9ac39c",
+  "n_points": 8192,
+  "rgb": 0.4,
+  "seed": 42
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "rsi-training-0.1",
+  "implementation_status": "development",
+  "training_rounds_per_asset": 3,
+  "early_stopping_enabled": false,
+  "promotion_enabled": false,
+  "skill_access": {
+    "disabled_trees": [],
+    "disabled_nodes": [],
+    "graph_enabled": true,
+    "expansion_hops": 2
+  },
+  "actor_timeout_seconds": 1800,
+  "geometry_timeout_seconds": 1800,
+  "render_timeout_seconds": 14400,
+  "evaluator_timeout_seconds": 21600,
+  "sandbox_memory_gb": 32,
+  "max_run_seconds": 86400,
+  "learning_protocol": "train_then_test",
+  "max_test_role_calls": 1600
+}

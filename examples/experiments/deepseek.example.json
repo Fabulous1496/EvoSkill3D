@@ -1,0 +1,22 @@
+{
+  "engine": "deepseek",
+  "model": "deepseek-v4.1-flash-1017",
+  "reasoning_effort": "high",
+  "base_url_env": "DEEPSEEK_BASE_URL",
+  "api_key_env": "DEEPSEEK_API_KEY",
+  "dataset": "/opt/evoskill3d/data",
+  "state": "/opt/evoskill3d/runs/deepseek-train",
+  "runtime_config": "/opt/evoskill3d/runtime.local.json",
+  "hf_home": "/opt/evoskill3d/huggingface",
+  "node": "/opt/evoskill3d/native-cli/node_modules/node/bin/node",
+  "harness_package": "/opt/evoskill3d/native-cli",
+  "python_tools": "/opt/evoskill3d/agent-tools",
+  "tools_guide": "/opt/evoskill3d/EvoSkill3D/examples/AGENT_TOOLS.md",
+  "rg": "/usr/bin/rg",
+  "blender_reference": "/opt/evoskill3d/blender-python-5.0-html",
+  "task_workers": 5,
+  "test_task_workers": 16,
+  "scoring_workers": 1,
+  "scoring_devices": ["0"],
+  "retry_tasks_per_batch": 2
+}

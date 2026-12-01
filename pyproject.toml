@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evoskill3d"
+version = "1.0.0"
+description = "EvoSkill3D model evaluation, official Harness baselines and recursive skill improvement"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = {file = "LICENSE"}
+authors = [{name = "EvoSkill3D contributors"}]
+classifiers = ["Development Status :: 4 - Beta", "Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Topic :: Scientific/Engineering"]
+dependencies = ["numpy==1.26.4", "scipy==1.17.1", "trimesh==5.1.1", "rtree==1.4.1", "Pillow==12.3.0", "PyYAML==6.0.3"]
+
+[project.optional-dependencies]
+api = ["openai==2.7.2", "httpx==0.28.1"]
+semantic = ["torch==2.7.1", "torchvision==0.22.1", "transformers==4.57.6", "timm==0.9.7", "huggingface_hub==0.36.2", "safetensors==0.7.0"]
+data = ["huggingface_hub==0.36.2"]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+evoskill3d = "three_d_rsi.experiments.cli:main"
+rsi-unpack-data = "three_d_rsi.unpack_data:main"
+rsi-evaluate = "three_d_rsi.release_cli:main"
+rsi-download-weights = "three_d_rsi.download_weights:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+three_d_rsi = ["configs/*.json", "vendor/uni3d/LICENSE", "vendor/uni3d/PROVENANCE.md"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-ra -m 'not sandbox'"
+markers = ["sandbox: actual Linux namespace and bpy runtime checks (opt-in)"]
